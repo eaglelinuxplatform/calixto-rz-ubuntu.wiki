@@ -10,8 +10,10 @@ This Wiki Page will guide you to
 
 At present , following products are supported by Calixto on Ubuntu
 
-* [RZG2L VERSA SOM](https://bitbucket.org/calixtolinuxplatform/calixto-rzg2-ubuntu/wiki/rzg2l-versa)
-* [RZG2L OPTIMA SOM](https://bitbucket.org/calixtolinuxplatform/calixto-am335x-debian/wiki/am335x-stamp-nxt)
+* [RZG2L VERSA SOM](https://github.com/eaglelinuxplatform/calixto-rz-ubuntu/wiki/rzg2l%E2%80%90versa)
+* [RZV2L VERSA SOM](https://github.com/eaglelinuxplatform/calixto-rz-ubuntu/wiki/rzv2l%E2%80%90versa)
+* [RZG2L OPTIMA SOM](https://github.com/eaglelinuxplatform/calixto-rz-ubuntu/wiki/rzg2l%E2%80%90optima)
+* [RZV2L OPTIMA SOM](https://github.com/eaglelinuxplatform/calixto-rz-ubuntu/wiki/rzv2l%E2%80%90optima)
 
 Go to the website and check all of the product's features
 
