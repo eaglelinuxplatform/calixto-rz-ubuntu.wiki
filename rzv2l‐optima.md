@@ -10,6 +10,8 @@
 > Setting up the Cross Compiler Tool
 
 * [Follow this link](https://github.com/eaglelinuxplatform/calixto-rz-toolchain/wiki) 
+
+> [!NOTE]  
 > after setting up please comeback to this page to continue build the image
 
 
