@@ -10,9 +10,8 @@
 > Setting up the Cross Compiler Tool
 
 * [Follow this link](https://github.com/eaglelinuxplatform/calixto-rz-toolchain/wiki) 
-
 > [!NOTE]  
-> after setting up please comeback to this page to continue build the image
+> After setting up please come back to this page to continue build the image
 
 
  > Clone the Ubuntu repository
@@ -21,15 +20,15 @@
 $ cd /home/{USER}/                #USER -- user name of the host machine
 $ mkdir calixto_workdir
 $ cd calixto_workdir
-$ git clone https://calixtolinuxplatform@bitbucket.org/calixtolinuxplatform/calixto-rzg2-ubuntu.git
-$ cd calixto-rzg2-ubuntu
+$ git clone https://github.com/eaglelinuxplatform/calixto-rz-ubuntu.git
+$ cd calixto-rz-ubuntu
 ```
 
 > Clone the Linux Source Repository
 
 ```
-$ git clone https://calixtolinuxplatform@bitbucket.org/calixtolinuxplatform/calixto-rzg2-linux.git
-$ cd calixto-rzg2-linux
+$ git clone https://github.com/eaglelinuxplatform/calixto-rz-linux.git
+$ cd calixto-rz-linux
 $ git checkout 5.10.131
 
 ```
@@ -37,16 +36,16 @@ $ git checkout 5.10.131
 > Copy configuration and device tree files [Check SOM's DDR configuration and select config directory]
 
 ```
-$ cp ../linux-5.10.131_configs/versa/{DDR}/rzg2l_calixto_default_defconfig arch/arm64/configs/    #DDR values are 1GB, 2GB
-$ cp ../linux-5.10.131_configs/versa/{DDR}/rzg2l-calixto-versa-linux.dts arch/arm64/boot/dts/renesas
+$ cp ../linux-5.10_configs/rzv2l-optima/{DDR}/rzv2l_calixto_default_defconfig arch/arm64/configs/    #DDR values are 1GB, 2GB
+$ cp ../linux-5.10_configs/rzv2l-optima/{DDR}/rzv2l-calixto-optima.dts arch/arm64/boot/dts/renesas
 ```
 
   > Download and copy the Ubuntu filesystem to image directory [Check SOM's DDR configuration and select image directory]
 
-* [Ubuntu 20.04](https://drive.google.com/file/d/1QkT09ZHvBsnTaiQsGv9ffsPF4Xs-b-ht/view?usp=drive_link)
+* [Ubuntu 20.04](https://drive.google.com/file/d/1y5fXsc7Qr-0aJ8FCf9hi9nLl-UwBqA7r/view?usp=drive_link)
 
 ```
-$ cd ../calixto-image/versa/{DDR}/           #DDR values are 1GB,2GB
+$ cd ../calixto-images/rzv2l-optima/{DDR}/           #DDR values are 1GB,2GB
 $ cp /home/{USER}/Downloads/rootfs.tar ./       #USER -- user name of the host machine
 
 ```
@@ -56,13 +55,15 @@ $ cp /home/{USER}/Downloads/rootfs.tar ./       #USER -- user name of the host m
 > Enter into Linux Kernel directory
 
 ```
-$ cd ../../../calixto-rzg2-linux
+$ cd ../../../calixto-rz-linux
 
 ```
 
 > Setting Up ToolChain for Building Kernel
 
-default path = /opt/poky/3.1.17
+> [!NOTE] 
+> Default path = /opt/poky/3.1.17
+
 ```
 $ source TOOLCHAIN_INSTALLED_PATH/poky/3.1.17/environment-setup-aarch64-poky-linux
 ```
@@ -71,7 +72,7 @@ $ source TOOLCHAIN_INSTALLED_PATH/poky/3.1.17/environment-setup-aarch64-poky-lin
 
 ```
 $ make distclean
-$ make rzg2l_calixto_default_defconfig 
+$ make rzv2l_calixto_default_defconfig 
 ```
 
 >Compiling Kernel Source, Device tree and Kernel modules
@@ -97,8 +98,7 @@ $ make modules
  > Insert SD card to Host and run sd card preperation script. (SD Card size should be 4GB minimum)
 
 ```
-$ cd ../calixto-images/versa/{DDR}/               #DDR values are 1GB,2GB
-$ chmod +x create-sdcard-boot.sh
+$ cd ../calixto-images/rzv2l-optima/{DDR}/               #DDR values are 1GB,2GB
 $ ./create-sdcard-boot.sh
 
 Follow the instruction in Script. 
@@ -110,9 +110,9 @@ Follow the instruction in Script.
 ```
 Remove SD card and Re-insert again
 
-$ cd ../../../calixto-rzg2-linux/
+$ cd ../../../calixto-rz-linux/
 $ cp arch/arm64/boot/Image /media/{USER}/rootfs/boot/                             #USER -- user name of the host machine
-$ cp arch/arm64/boot/dts/renesas/rzg2l-calixto-versa-linux.dtb /media/{USER}/rootfs/boot        
+$ cp arch/arm64/boot/dts/renesas/rzv2l-calixto-optima.dtb /media/{USER}/rootfs/boot        
 ```
 
  > Install Kernel modules
