@@ -1,25 +1,80 @@
-# **Introduction** #
+## 1. Host System Requirements
 
-  Calixto System’s optimum SOM's are ideal “Brain” for customer’s product development. Right processor selection, availability of extensive interfaces and optimum design makes our SOM scalable and yet affordable.
+> **Ensuring the git installed in host machine**  
+ 
+    sudo apt-get install git
+      
+> **Create work directory** 
+    
+    mkdir calixto_workdir && cd calixto_workdir  
 
-This Wiki Page will guide you to 
+> **Clone Prebuild binaries from repository**
 
-* create an image based on Ubuntu Filesystem
-* boot the image from different interfaces nand,sd card or emmc
-* build applications for Calixto SOM
+    git clone https://github.com/eaglelinuxplatform/calixto-rz-ubuntu.git 
+>
+    cd calixto-rz-ubuntu
 
-At present , following products are supported by Calixto on Ubuntu
+> **Download the required Ubuntu Filesystem**
+   
+* [Ubuntu_20.04](https://drive.google.com/file/d/1JWEGa6vcu7VXB-jmekLAfvkQXWzW3cYr/view?usp=sharing)
 
-* [RZG2L VERSA SOM](https://github.com/eaglelinuxplatform/calixto-rz-ubuntu/wiki/rzg2l%E2%80%90versa)
-* [RZV2L VERSA SOM](https://github.com/eaglelinuxplatform/calixto-rz-ubuntu/wiki/rzv2l%E2%80%90versa)
-* [RZG2L OPTIMA SOM](https://github.com/eaglelinuxplatform/calixto-rz-ubuntu/wiki/rzg2l%E2%80%90optima)
-* [RZV2L OPTIMA SOM](https://github.com/eaglelinuxplatform/calixto-rz-ubuntu/wiki/rzv2l%E2%80%90optima)
+> **Copy the Filesystem file to Target Image folder**
 
-Go to the website and check all of the product's features
+>[!Note]
+>
+>Select the required `TARGET-IMAGE` variable from the table and use it in the following commands. 
 
-* [Calixto Products](http://www.calixtosystems.com/products/)
+   | `TARGET-IMAGE` | Target |
+   | :--- | :--- | 
+   | rzg2l-versa1GB | RZG2L-VERSA-SOM, 1GB RAM  |
+   | rzg2l-versa2GB | RZG2L-VERSA-SOM, 2GB RAM  |
+   | rzg2l-optima1GB | RZG2L-OPTIMA-SOM, 1GB RAM  |
+   | rzg2l-optima2GB | RZG2L-OPTIMA-SOM, 2GB RAM  |
+   | rzv2l-versa1GB | RZV2L-VERSA-SOM, 1GB RAM  |
+   | rzv2l-versa2GB | RZV2L-VERSA-SOM, 2GB RAM  |
+   | rzv2l-optima1GB | RZV2L-OPTIMA-SOM, 1GB RAM  |
+   | rzv2l-optima2GB | RZV2L-OPTIMA-SOM, 2GB RAM  |
+
+    cp /home/${USER}/Downloads/rootfs.tar calixto-images/{TARGET-IMAGE}
+
+> **Copy the Filesystem file to Target Image folder**
+
+    cp scripts/create-sdcard-boot.sh calixto-images/{TARGET-IMAGE}
 
 
-Go to the wiki 
+## 2. SD Card Preparation
 
-* [Calixto Ubuntu Wiki](https://bitbucket.org/calixtolinuxplatform/calixto-am335x-debian/wiki/calixto-debian-wiki)
+>[!Note]
+>
+>SD Card size should be 4GB minimum. 
+
+> **Insert SD card to Host machine and run SD card preparation script**
+
+    cd calixto-images/{TARGET-IMAGE}         
+>
+    ./create-sdcard-boot.sh
+
+## 2. Board power-up and Booting
+
+> **Insert SD card on SD card connector and connect 12V DC power supply to J1 connector**
+>
+> Login Details - Serial 
+  >
+  > > | `Username` | `Password` |
+  > > | :--- | :--- | 
+  > > | calixto_admin | calixto123  |
+  > >
+  > > | `Parameter` | `Value` |
+  > > | :--- | :--- | 
+  > > | `Baud rate` | 115200  |
+  > > | `Data bits` | 8  |
+  > > | `Parity` | None  |
+  > > | `Stop bits` | 1  |
+  > >
+> Login Details - SSH 
+  >
+  > > | `Username` | `Password` |
+  > > | :--- | :--- | 
+  > > | calixto_admin | calixto123  |
+  > >
+  > > Domain name: calixto-ubuntu.local
