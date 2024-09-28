@@ -91,7 +91,7 @@
 
   > Copy the appropriate dtb file to SD Card
 
-      cp calixto_workdir/calixto-rz-linux/arch/arm64/boot/dts/{KERNL-SRC-DTB} /media/${USER}/rootfs/boot/{TARGET-DTB}
+      cp calixto_workdir/calixto-rz-linux/arch/arm64/boot/dts/renesas/{KERNL-SRC-DTB} /media/${USER}/rootfs/boot/{TARGET-DTB}
   
    | `KERNL-SRC-DTB` | `TARGET-DTB` |
    | :--- | :--- | 
